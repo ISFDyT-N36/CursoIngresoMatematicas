@@ -34,14 +34,10 @@
       padding: 0;
     }
 
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
-
     html {
       font-size: calc(16px * var(--font-scale));
       scroll-behavior: smooth;
+      overflow-x: hidden;
     }
 
     body {
@@ -52,6 +48,8 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      width: 100%;
     }
 
     /* HEADER INSTITUCIONAL */
@@ -66,28 +64,27 @@
     }
 
     .header-inner {
-      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0.75rem 1.25rem;
+      padding: 0.7rem 1rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
+      gap: 0.75rem;
       min-width: 0;
-      flex: 1 1 280px;
+      flex: 1 1 240px;
     }
 
     .shield-svg {
-      width: 52px;
-      height: 58px;
+      width: 48px;
+      height: 54px;
       flex-shrink: 0;
       filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
     }
@@ -97,7 +94,7 @@
     }
 
     .brand-text h1 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 800;
       color: var(--text-main);
       line-height: 1.2;
@@ -105,7 +102,7 @@
 
     .brand-text span {
       display: block;
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--red-primary);
       margin-top: 2px;
@@ -114,15 +111,9 @@
     .header-controls {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.5rem;
       flex-wrap: wrap;
-    }
-
-    #guestActions {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
+      max-width: 100%;
     }
 
     .font-controls {
@@ -137,7 +128,7 @@
     .font-controls button {
       background: transparent;
       border: none;
-      padding: 0.35rem 0.6rem;
+      padding: 0.35rem 0.55rem;
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
@@ -150,13 +141,20 @@
       color: var(--red-primary);
     }
 
+    #guestActions {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
     .user-pill {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       background: var(--red-soft);
       border: 1.5px solid var(--red-border);
-      padding: 0.35rem 0.75rem;
+      padding: 0.35rem 0.7rem;
       border-radius: 999px;
       font-size: 0.82rem;
       font-weight: 600;
@@ -168,10 +166,10 @@
       align-items: center;
       justify-content: center;
       gap: 0.4rem;
-      padding: 0.55rem 1rem;
+      padding: 0.55rem 0.95rem;
       border-radius: 9px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       cursor: pointer;
       border: 2px solid transparent;
       transition: all 0.18s ease;
@@ -210,7 +208,7 @@
     }
 
     .btn-sm {
-      padding: 0.35rem 0.7rem;
+      padding: 0.35rem 0.65rem;
       font-size: 0.8rem;
     }
 
@@ -218,25 +216,25 @@
     .progress-strip {
       background: var(--red-primary);
       color: var(--white);
-      padding: 0.55rem 1.25rem;
+      padding: 0.55rem 1rem;
       width: 100%;
     }
 
     .progress-strip-inner {
-      width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       display: flex;
-      flex-direction: column;
-      align-items: stretch;
-      gap: 0.45rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
       font-size: 0.84rem;
     }
 
     .progress-bar-wrap {
+      flex: 1 1 180px;
+      max-width: 340px;
       width: 100%;
-      max-width: 100%;
-      min-width: 0;
       background: rgba(255, 255, 255, 0.25);
       height: 10px;
       border-radius: 999px;
@@ -253,60 +251,39 @@
     .sync-badge {
       font-size: 0.76rem;
       background: rgba(0, 0, 0, 0.22);
-      padding: 0.2rem 0.65rem;
+      padding: 0.2rem 0.6rem;
       border-radius: 999px;
-      align-self: flex-start;
+      white-space: nowrap;
     }
 
-    @media (min-width: 768px) {
-      .progress-strip-inner {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-      }
-      .progress-bar-wrap {
-        flex: 1;
-        max-width: 340px;
-      }
-      .sync-badge {
-        align-self: center;
-      }
-    }
-
-    /* NAVEGACIÓN DE UNIDADES */
+    /* NAVEGACIÓN DE UNIDADES (igual a antes, sin cortar la primera) */
     .nav-units {
-      width: 100%;
       max-width: 1120px;
+      width: 100%;
       margin: 1rem auto 0;
       padding: 0 1rem;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      display: flex;
       gap: 0.5rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
     }
 
     .unit-tab {
       background: var(--white);
       border: 2px solid var(--border-light);
       color: var(--text-main);
-      padding: 0.6rem 0.75rem;
+      padding: 0.6rem 0.9rem;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 0.82rem;
-      line-height: 1.25;
+      font-size: 0.85rem;
       cursor: pointer;
-      white-space: normal;
-      text-align: left;
-      min-width: 0;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.18s;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.4rem;
-    }
-
-    .unit-tab[data-unit="5"] {
-      grid-column: 1 / -1;
+      gap: 0.45rem;
     }
 
     .unit-tab:hover {
@@ -326,7 +303,6 @@
       padding: 0.1rem 0.45rem;
       border-radius: 999px;
       font-size: 0.75rem;
-      flex-shrink: 0;
     }
 
     .unit-tab:not(.active) .unit-badge {
@@ -334,30 +310,11 @@
       color: var(--red-primary);
     }
 
-    @media (min-width: 820px) {
-      .nav-units {
-        display: flex;
-        flex-wrap: wrap;
-        padding: 0 1.25rem;
-        gap: 0.55rem;
-      }
-      .unit-tab {
-        white-space: nowrap;
-        justify-content: center;
-        text-align: center;
-        font-size: 0.88rem;
-        padding: 0.65rem 1rem;
-      }
-      .unit-tab[data-unit="5"] {
-        grid-column: auto;
-      }
-    }
-
     /* CONTENEDOR PRINCIPAL */
     main {
       max-width: 1120px;
       width: 100%;
-      margin: 1.1rem auto 2.5rem;
+      margin: 1rem auto 2.5rem;
       padding: 0 1rem;
       flex: 1;
       min-width: 0;
@@ -379,14 +336,14 @@
     }
 
     .unit-header-card h2 {
-      font-size: 1.3rem;
+      font-size: 1.28rem;
       color: var(--red-primary);
       font-weight: 800;
     }
 
     .unit-header-card p {
       color: var(--text-muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-top: 0.2rem;
     }
 
@@ -397,6 +354,7 @@
       border-radius: 11px;
       border: 1.5px solid var(--red-border);
       gap: 0.3rem;
+      flex-wrap: wrap;
     }
 
     .mode-btn {
@@ -420,7 +378,7 @@
     /* TARJETAS DE TEORÍA */
     .theory-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1rem;
     }
 
@@ -435,9 +393,9 @@
 
     .card h3 {
       color: var(--red-primary);
-      font-size: 1.06rem;
-      margin-bottom: 0.65rem;
-      padding-bottom: 0.45rem;
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+      padding-bottom: 0.4rem;
       border-bottom: 2px solid var(--red-soft);
     }
 
@@ -447,27 +405,27 @@
     }
 
     .card li {
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
     }
 
     .formula-box {
       background: var(--red-soft);
       border-left: 4px solid var(--red-primary);
-      padding: 0.7rem 0.9rem;
+      padding: 0.65rem 0.85rem;
       border-radius: 8px;
       font-weight: 600;
-      margin: 0.65rem 0;
-      font-size: 0.92rem;
+      margin: 0.6rem 0;
+      font-size: 0.9rem;
       overflow-x: auto;
     }
 
     .warn-box {
       background: var(--amber-bg);
       border-left: 4px solid #D97706;
-      padding: 0.75rem 0.95rem;
+      padding: 0.7rem 0.9rem;
       border-radius: 8px;
-      margin-top: 0.7rem;
-      font-size: 0.9rem;
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
     }
 
     .warn-box strong {
@@ -483,21 +441,21 @@
 
     table.clean-table {
       width: 100%;
-      min-width: 400px;
+      min-width: 360px;
       border-collapse: collapse;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     table.clean-table th {
       background: var(--red-primary);
       color: var(--white);
       text-align: left;
-      padding: 0.55rem 0.65rem;
+      padding: 0.5rem 0.65rem;
     }
 
     table.clean-table td {
       border: 1px solid var(--border-light);
-      padding: 0.55rem 0.65rem;
+      padding: 0.5rem 0.65rem;
     }
 
     table.clean-table tr:nth-child(even) td {
@@ -509,7 +467,7 @@
       background: var(--white);
       border-radius: var(--radius);
       border: 2px solid var(--red-border);
-      padding: 1.35rem;
+      padding: 1.3rem;
       box-shadow: var(--shadow-md);
     }
 
@@ -517,11 +475,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.8rem;
+      gap: 0.75rem;
       flex-wrap: wrap;
-      padding-bottom: 1rem;
+      padding-bottom: 0.95rem;
       border-bottom: 1.5px solid var(--border-light);
-      margin-bottom: 1.2rem;
+      margin-bottom: 1.1rem;
     }
 
     .level-pills {
@@ -531,12 +489,12 @@
     }
 
     .level-pill {
-      padding: 0.45rem 0.85rem;
+      padding: 0.42rem 0.8rem;
       border-radius: 999px;
       border: 1.5px solid var(--border-light);
       background: var(--white);
       font-weight: 700;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       cursor: pointer;
       color: var(--text-muted);
     }
@@ -551,8 +509,8 @@
       background: var(--red-soft);
       border: 1.5px solid var(--red-border);
       border-radius: 12px;
-      padding: 1.2rem;
-      margin-bottom: 1.1rem;
+      padding: 1.15rem;
+      margin-bottom: 1rem;
     }
 
     .exercise-tag {
@@ -564,20 +522,20 @@
       padding: 0.18rem 0.6rem;
       border-radius: 6px;
       text-transform: uppercase;
-      margin-bottom: 0.55rem;
+      margin-bottom: 0.5rem;
     }
 
     .exercise-question {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       font-weight: 700;
       color: var(--text-main);
     }
 
     .svg-diagram {
-      margin-top: 0.8rem;
+      margin-top: 0.75rem;
       background: var(--white);
       border-radius: 10px;
-      padding: 0.6rem;
+      padding: 0.55rem;
       display: inline-block;
       border: 1px solid var(--border-light);
       max-width: 100%;
@@ -586,23 +544,24 @@
     .answer-row {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.65rem;
       flex-wrap: wrap;
-      margin-bottom: 1rem;
+      margin-bottom: 0.9rem;
     }
 
     .answer-input {
-      padding: 0.65rem 0.9rem;
+      padding: 0.62rem 0.85rem;
       border: 2px solid #D4D4D8;
       border-radius: 10px;
-      font-size: 1.05rem;
+      font-size: 1rem;
       font-weight: 700;
       width: 170px;
+      max-width: 100%;
       font-family: inherit;
     }
 
     .answer-input-sm {
-      width: 82px;
+      width: 78px;
       text-align: center;
     }
 
@@ -613,10 +572,10 @@
     }
 
     .feedback-box {
-      padding: 0.9rem 1.1rem;
+      padding: 0.85rem 1.05rem;
       border-radius: 10px;
       font-weight: 600;
-      margin-top: 0.8rem;
+      margin-top: 0.75rem;
       display: none;
     }
 
@@ -635,11 +594,11 @@
     }
 
     .steps-box {
-      margin-top: 0.9rem;
+      margin-top: 0.85rem;
       background: #F8FAFC;
       border: 1.5px solid #CBD5E1;
       border-radius: 10px;
-      padding: 1rem 1.15rem;
+      padding: 0.95rem 1.1rem;
       display: none;
     }
 
@@ -649,17 +608,17 @@
 
     .steps-box h4 {
       color: var(--red-primary);
-      margin-bottom: 0.45rem;
-      font-size: 0.95rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.94rem;
     }
 
     .steps-box ol {
-      padding-left: 1.25rem;
+      padding-left: 1.2rem;
     }
 
     .steps-box li {
-      margin-bottom: 0.35rem;
-      font-size: 0.93rem;
+      margin-bottom: 0.3rem;
+      font-size: 0.92rem;
     }
 
     /* AUTOEVALUACIÓN FINAL */
@@ -667,8 +626,8 @@
       background: var(--white);
       border: 1.5px solid var(--border-light);
       border-radius: 12px;
-      padding: 1.1rem 1.25rem;
-      margin-bottom: 0.9rem;
+      padding: 1.05rem 1.2rem;
+      margin-bottom: 0.85rem;
     }
 
     .exam-item-header {
@@ -677,7 +636,7 @@
       align-items: center;
       gap: 0.5rem;
       flex-wrap: wrap;
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.4rem;
       font-size: 0.82rem;
       color: var(--red-primary);
       font-weight: 700;
@@ -721,7 +680,7 @@
       background: var(--red-soft);
       padding: 0.3rem;
       border-radius: 10px;
-      margin-bottom: 1.1rem;
+      margin-bottom: 1rem;
     }
 
     .auth-tab {
@@ -741,7 +700,7 @@
     }
 
     .form-group {
-      margin-bottom: 0.85rem;
+      margin-bottom: 0.8rem;
     }
 
     .form-group label {
@@ -769,7 +728,7 @@
       color: #B91C1C;
       font-size: 0.83rem;
       font-weight: 600;
-      margin-bottom: 0.7rem;
+      margin-bottom: 0.65rem;
       display: none;
     }
 
@@ -777,46 +736,26 @@
       background: var(--white);
       border-top: 2px solid var(--red-border);
       text-align: center;
-      padding: 1.1rem;
+      padding: 1rem;
       font-size: 0.84rem;
       color: var(--text-muted);
+      width: 100%;
     }
 
     @media (max-width: 640px) {
-      .header-inner {
-        padding: 0.65rem 0.9rem;
-      }
-      .shield-svg {
-        width: 44px;
-        height: 50px;
-      }
-      .brand-text h1 {
-        font-size: 0.94rem;
-      }
-      .brand-text span {
-        font-size: 0.75rem;
-      }
       .header-controls {
         width: 100%;
         justify-content: space-between;
       }
-      #guestActions {
-        flex: 1;
-        justify-content: flex-end;
-      }
-      .unit-header-card {
-        padding: 1rem;
+      .progress-bar-wrap {
+        flex-basis: 100%;
+        max-width: 100%;
       }
       .mode-switcher {
         width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
       }
-      .answer-input {
-        width: 100%;
-      }
-      .answer-input-sm {
-        width: 78px;
+      .mode-btn {
+        flex: 1;
       }
     }
   </style>
@@ -936,7 +875,7 @@
 
   <script>
     const FIREBASE_CONFIG = {
-      databaseURL: "" // Ej: "https://tu-proyecto-default-rtdb.firebaseio.com"
+      databaseURL: "https://cursodeingresomatematica-default-rtdb.firebaseio.com/" // Pegá acá tu URL de Firebase Realtime Database
     };
 
     let db = null;
@@ -1502,6 +1441,7 @@
           <div class="exercise-prompt">
             <span class="exercise-tag">${ex.tag}</span>
             <div class="exercise-question">${ex.question}</div>
+            ${ex.svg ? `<div class="svg-diagram">${ex.svg}</div>` : ""}
           </div>
           <div class="answer-row">
             ${inputHTML}
@@ -1518,4 +1458,105 @@
     }
 
     function toggleSteps() {
-      const box = document.getElementById("steps
+      const box = document.getElementById("stepsBox");
+      if (box) box.classList.toggle("visible");
+    }
+
+    async function checkAnswer() {
+      const fb = document.getElementById("feedbackBox");
+      let isCorrect = false;
+      if (currentExercise.type === "sexa") {
+        const d = Number(document.getElementById("ansDeg").value);
+        const m = Number(document.getElementById("ansMin").value);
+        const s = Number(document.getElementById("ansSec").value);
+        isCorrect = (d === currentExercise.answer.d && m === currentExercise.answer.m && s === currentExercise.answer.s);
+      } else {
+        const val = document.getElementById("ansSingle").value.trim();
+        if (val === "") return;
+        isCorrect = Number(val) === currentExercise.answer;
+      }
+      if (isCorrect) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "¡Excelente! Respuesta correcta. Sumaste +1 punto a tu progreso.";
+        const key = `u${currentUnit}`;
+        userProgress[key] = (userProgress[key] || 0) + 1;
+        userProgress.streak = (userProgress.streak || 0) + 1;
+        await saveProgress();
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Todavía no coincide. Revisá el planteo o desplegá 'Ver paso a paso'.";
+        userProgress.streak = 0;
+        await saveProgress();
+      }
+    }
+
+    function buildExamQuestions() {
+      examQuestions = [
+        { unit: "Unidad 1 · Combinados", q: "1) Calculá: 3² · √9 − 2³ + 2² · √4 + 4² : ³√8 =", ans: 35 },
+        { unit: "Unidad 1 · Ecuaciones", q: "2) Hallá x en: (x − 5) : 2 = 17", ans: 39 },
+        { unit: "Unidad 1 · Ecuaciones con raíz", q: "3) Hallá x en: √x + 18 = 23", ans: 25 },
+        { unit: "Unidad 1 · mcm", q: "4) Calculá el mcm entre 60, 40 y 150:", ans: 600 },
+        { unit: "Unidad 2 · Regla de 3 Inversa", q: "5) 4 docentes tardan 15 días. Con 2 docentes más, ¿cuántos días tardan?", ans: 10 },
+        { unit: "Unidad 2 · Porcentaje", q: "6) De 150 aspirantes, aprobó el 84%. ¿Cuántos aprobaron?", ans: 126 },
+        { unit: "Unidad 3 · Sexagesimal", q: "7) Grados enteros de 75° : 2 (ej. si es 37° 30', ingresá 37):", ans: 37 },
+        { unit: "Unidad 4 · Ecuación de Ángulos", q: "8) α y β adyacentes: α = 5x − 20°, β = 7x + 80°. Hallá x:", ans: 10 },
+        { unit: "Unidad 4 · Pitágoras", q: "9) Triángulo rectángulo con catetos 4 m y 3 m. ¿Hipotenusa (en m)?", ans: 5 }
+      ];
+    }
+
+    function renderExamView(container) {
+      if (examQuestions.length === 0) buildExamQuestions();
+      container.innerHTML = `
+        <div class="unit-header-card">
+          <div>
+            <h2>Autoevaluación Integradora Final</h2>
+            <p>Simulacro de 9 puntos sin respuestas visibles hasta finalizar.</p>
+          </div>
+          <button class="btn btn-primary" onclick="gradeExam()">Finalizar y Corregir Examen</button>
+        </div>
+        <div id="examResultBanner" class="feedback-box" style="margin-bottom:1rem;"></div>
+        ${examQuestions.map((item, idx) => `
+          <div class="exam-item" id="examCard-${idx}">
+            <div class="exam-item-header">
+              <span>${item.unit}</span>
+              <span id="examStatus-${idx}">Sin corregir</span>
+            </div>
+            <p style="font-weight:700; margin-bottom:0.6rem;">${item.q}</p>
+            <input type="number" id="examInput-${idx}" class="answer-input" placeholder="Respuesta..." />
+          </div>
+        `).join("")}
+        <div style="text-align:right; margin-top:1rem;">
+          <button class="btn btn-primary" onclick="gradeExam()">Finalizar y Corregir Examen</button>
+        </div>
+      `;
+    }
+
+    async function gradeExam() {
+      let score = 0;
+      examQuestions.forEach((item, idx) => {
+        const val = document.getElementById(`examInput-${idx}`).value.trim();
+        const statusEl = document.getElementById(`examStatus-${idx}`);
+        const cardEl = document.getElementById(`examCard-${idx}`);
+        if (val !== "" && Number(val) === item.ans) {
+          score++;
+          statusEl.textContent = "✅ Correcto";
+          statusEl.style.color = "var(--green-ok)";
+          cardEl.style.borderColor = "#86EFAC";
+        } else {
+          statusEl.textContent = `❌ Incorrecto (Correcta: ${item.ans})`;
+          statusEl.style.color = "#B91C1C";
+          cardEl.style.borderColor = "#FCA5A5";
+        }
+      });
+      userProgress.examScore = score;
+      await saveProgress();
+      const banner = document.getElementById("examResultBanner");
+      banner.className = score >= 6 ? "feedback-box ok" : "feedback-box err";
+      banner.innerHTML = `Resultado: <strong>${score} de ${examQuestions.length}</strong>.`;
+      banner.scrollIntoView({ behavior: "smooth" });
+    }
+
+    loadSession().then(() => renderMain());
+  </script>
+</body>
+</html>
