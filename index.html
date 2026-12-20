@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISFD N° 36 José C. Paz — Ingreso Matemática (Mayores de 25 años)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --red-primary: #D60000;
+      --red-dark: #A30000;
+      --red-soft: #FFF1F1;
+      --red-border: #F8C4C4;
+      --white: #FFFFFF;
+      --bg-page: #F9FAFB;
+      --text-main: #18181B;
+      --text-muted: #52525B;
+      --border-light: #E4E4E7;
+      --green-ok: #15803D;
+      --green-bg: #DCFCE7;
+      --amber-warn: #B45309;
+      --amber-bg: #FEF3C7;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 8px 24px rgba(214, 0, 0, 0.10);
+      --radius: 14px;
+      --font-scale: 1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER INSTITUCIONAL */
+    header {
+      background: var(--white);
+      border-bottom: 4px solid var(--red-primary);
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .shield-svg {
+      width: 52px;
+      height: 58px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 2px 4px rgba(0,0,0,0.12));
+    }
+
+    .brand-text h1 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--red-primary);
+      margin-top: 2px;
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .font-controls {
+      display: inline-flex;
+      border: 1.5px solid var(--border-light);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--white);
+    }
+
+    .font-controls button {
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0.6rem;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      color: var(--text-main);
+      transition: background 0.15s;
+    }
+
+    .font-controls button:hover {
+      background: var(--red-soft);
+      color: var(--red-primary);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--red-soft);
+      border: 1.5px solid var(--red-border);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--red-dark);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1rem;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.18s ease;
+      font-family: inherit;
+    }
+
+    .btn-primary {
+      background: var(--red-primary);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: var(--red-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--red-primary);
+      border-color: var(--red-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--red-soft);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border-color: var(--border-light);
+    }
+
+    .btn-ghost:hover {
+      background: #F4F4F5;
+      color: var(--text-main);
+    }
+
+    .btn-sm {
+      padding: 0.35rem 0.7rem;
+      font-size: 0.8rem;
+    }
+
+    /* BARRA DE PROGRESO GLOBAL */
+    .progress-strip {
+      background: var(--red-primary);
+      color: var(--white);
+      padding: 0.55rem 1.25rem;
+    }
+
+    .progress-strip-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+    }
+
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 180px;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.25);
+      height: 10px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--white);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .sync-badge {
+      font-size: 0.76rem;
+      background: rgba(0, 0, 0, 0.22);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+
+    /* NAVEGACIÓN DE UNIDADES */
+    .nav-units {
+      max-width: 1120px;
+      margin: 1.2rem auto 0;
+      padding: 0 1.25rem;
+      display: flex;
+      gap: 0.55rem;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+
+    .unit-tab {
+      background: var(--white);
+      border: 2px solid var(--border-light);
+      color: var(--text-main);
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .unit-tab:hover {
+      border-color: var(--red-primary);
+      color: var(--red-primary);
+    }
+
+    .unit-tab.active {
+      background: var(--red-primary);
+      border-color: var(--red-primary);
+      color: var(--white);
+      box-shadow: var(--shadow-md);
+    }
+
+    .unit-badge {
+      background: rgba(0, 0, 0, 0.12);
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    .unit-tab:not(.active) .unit-badge {
+      background: var(--red-soft);
+      color: var(--red-primary);
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    main {
+      max-width: 1120px;
+      width: 100%;
+      margin: 1.2rem auto 2.5rem;
+      padding: 0 1.25rem;
+      flex: 1;
+    }
+
+    .unit-header-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-light);
+      border-left: 6px solid var(--red-primary);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.2rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .unit-header-card h2 {
+      font-size: 1.35rem;
+      color: var(--red-primary);
+      font-weight: 800;
+    }
+
+    .unit-header-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: 0.2rem;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--red-soft);
+      padding: 0.3rem;
+      border-radius: 11px;
+      border: 1.5px solid var(--red-border);
+      gap: 0.3rem;
+    }
+
+    .mode-btn {
+      padding: 0.5rem 1rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      background: transparent;
+      color: var(--red-dark);
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--red-primary);
+      color: var(--white);
+      box-shadow: 0 2px 6px rgba(214, 0, 0, 0.25);
+    }
+
+    /* TARJETAS DE TEORÍA */
+    .theory-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1.5px solid var(--border-light);
+      padding: 1.3rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card h3 {
+      color: var(--red-primary);
+      font-size: 1.08rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--red-soft);
+    }
+
+    .card ul {
+      padding-left: 1.2rem;
+      margin-top: 0.4rem;
+    }
+
+    .card li {
+      margin-bottom: 0.45rem;
+    }
+
+    .formula-box {
+      background: var(--red-soft);
+      border-left: 4px solid var(--red-primary);
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-weight: 600;
+      margin: 0.65rem 0;
+      font-size: 0.94rem;
+    }
+
+    .warn-box {
+      background: var(--amber-bg);
+      border-left: 4px solid #D97706;
+      padding: 0.75rem 0.95rem;
+      border-radius: 8px;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .warn-box strong {
+      color: var(--amber-warn);
+    }
+
+    table.clean-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
+    }
+
+    table.clean-table th {
+      background: var(--red-primary);
+      color: var(--white);
+      text-align: left;
+      padding: 0.55rem 0.7rem;
+    }
+
+    table.clean-table td {
+      border: 1px solid var(--border-light);
+      padding: 0.55rem 0.7rem;
+    }
+
+    table.clean-table tr:nth-child(even) td {
+      background: #FAFAFA;
+    }
+
+    /* ZONA DE PRÁCTICA INFINITA */
+    .practice-box {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 2px solid var(--red-border);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .level-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      padding-bottom: 1rem;
+      border-bottom: 1.5px solid var(--border-light);
+      margin-bottom: 1.2rem;
+    }
+
+    .level-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+
+    .level-pill {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1.5px solid var(--border-light);
+      background: var(--white);
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .level-pill.active {
+      background: var(--red-primary);
+      border-color: var(--red-primary);
+      color: var(--white);
+    }
+
+    .exercise-prompt {
+      background: var(--red-soft);
+      border: 1.5px solid var(--red-border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .exercise-tag {
+      display: inline-block;
+      background: var(--red-primary);
+      color: var(--white);
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.18rem 0.6rem;
+      border-radius: 6px;
+      text-transform: uppercase;
+      margin-bottom: 0.55rem;
+    }
+
+    .exercise-question {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .svg-diagram {
+      margin-top: 0.8rem;
+      background: var(--white);
+      border-radius: 10px;
+      padding: 0.6rem;
+      display: inline-block;
+      border: 1px solid var(--border-light);
+    }
+
+    .answer-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .answer-input {
+      padding: 0.65rem 0.9rem;
+      border: 2px solid #D4D4D8;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      width: 170px;
+      font-family: inherit;
+    }
+
+    .answer-input-sm {
+      width: 85px;
+      text-align: center;
+    }
+
+    .answer-input:focus {
+      outline: none;
+      border-color: var(--red-primary);
+      box-shadow: 0 0 0 3px rgba(214, 0, 0, 0.15);
+    }
+
+    .feedback-box {
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      font-weight: 600;
+      margin-top: 0.8rem;
+      display: none;
+    }
+
+    .feedback-box.ok {
+      display: block;
+      background: var(--green-bg);
+      color: var(--green-ok);
+      border: 1.5px solid #86EFAC;
+    }
+
+    .feedback-box.err {
+      display: block;
+      background: #FEE2E2;
+      color: #B91C1C;
+      border: 1.5px solid #FCA5A5;
+    }
+
+    .steps-box {
+      margin-top: 0.9rem;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      display: none;
+    }
+
+    .steps-box.visible {
+      display: block;
+    }
+
+    .steps-box h4 {
+      color: var(--red-primary);
+      margin-bottom: 0.45rem;
+      font-size: 0.95rem;
+    }
+
+    .steps-box ol {
+      padding-left: 1.25rem;
+    }
+
+    .steps-box li {
+      margin-bottom: 0.35rem;
+      font-size: 0.93rem;
+    }
+
+    /* AUTOEVALUACIÓN FINAL */
+    .exam-item {
+      background: var(--white);
+      border: 1.5px solid var(--border-light);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .exam-item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.45rem;
+      font-size: 0.82rem;
+      color: var(--red-primary);
+      font-weight: 700;
+    }
+
+    /* MODAL REGISTRO / LOGIN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--white);
+      border-radius: 16px;
+      max-width: 430px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      border-top: 6px solid var(--red-primary);
+    }
+
+    .modal-body {
+      padding: 1.5rem;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      background: var(--red-soft);
+      padding: 0.3rem;
+      border-radius: 10px;
+      margin-bottom: 1.1rem;
+    }
+
+    .auth-tab {
+      padding: 0.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      background: transparent;
+      color: var(--red-dark);
+    }
+
+    .auth-tab.active {
+      background: var(--red-primary);
+      color: var(--white);
+    }
+
+    .form-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 0.6rem 0.8rem;
+      border: 1.5px solid #D4D4D8;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      font-family: inherit;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--red-primary);
+    }
+
+    .auth-error {
+      color: #B91C1C;
+      font-size: 0.83rem;
+      font-weight: 600;
+      margin-bottom: 0.7rem;
+      display: none;
+    }
+
+    footer {
+      background: var(--white);
+      border-top: 2px solid var(--red-border);
+      text-align: center;
+      padding: 1.1rem;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 640px) {
+      .brand-text h1 { font-size: 0.95rem; }
+      .answer-input { width: 100%; }
+      .answer-input-sm { width: 78px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <!-- Escudo institucional ISFD 36 José C. Paz -->
+        <svg class="shield-svg" viewBox="0 0 100 112" xmlns="http://www.w3.org/2000/svg" aria-label="Escudo ISFD 36">
+          <path d="M8,10 Q30,16 50,6 Q70,16 92,10 L92,76 Q92,96 50,106 Q8,96 8,76 Z" fill="#FFFFFF" stroke="#18181B" stroke-width="3"/>
+          <path d="M9.5,33 L90.5,33 L90.5,75 Q90.5,94 50,104 Q9.5,94 9.5,75 Z" fill="#D60000"/>
+          <line x1="8" y1="33" x2="92" y2="33" stroke="#18181B" stroke-width="2.5"/>
+          <text x="50" y="27" text-anchor="middle" fill="#D60000" font-family="'UnifrakturMaguntia', Georgia, serif" font-size="19" font-weight="bold" letter-spacing="2">ISFD</text>
+          <text x="50" y="83" text-anchor="middle" fill="#FFFFFF" font-family="'Inter', Arial Rounded MT Bold, sans-serif" font-size="44" font-weight="900">36</text>
+        </svg>
+        <div class="brand-text">
+          <h1>Instituto Superior de Formación Docente N° 36 — José C. Paz</h1>
+          <span>Ingreso Matemática · Mayores de 25 años sin Secundario Completo (Art. 7)</span>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="font-controls" title="Tamaño de letra">
+          <button type="button" onclick="changeFont(-0.08)">A−</button>
+          <button type="button" onclick="resetFont()">A</button>
+          <button type="button" onclick="changeFont(0.08)">A+</button>
+        </div>
+
+        <div id="guestActions">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openAuthModal('login')">Ingresar</button>
+          <button type="button" class="btn btn-primary btn-sm" onclick="openAuthModal('register')">Registrarse</button>
+        </div>
+
+        <div id="userActions" style="display:none; align-items:center; gap:0.5rem;">
+          <div class="user-pill">
+            <span>👤</span>
+            <span id="userDisplayName">Estudiante</span>
+          </div>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="logoutUser()">Salir</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA DE PROGRESO -->
+    <div class="progress-strip">
+      <div class="progress-strip-inner">
+        <div>
+          <strong>Progreso guardado:</strong> <span id="totalSolvedLabel">0</span> ejercicios correctos · Racha actual: <strong id="streakLabel">0</strong> 🔥
+        </div>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="globalProgressBar"></div>
+        </div>
+        <span class="sync-badge" id="syncStatusBadge">Modo local (sin nube)</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PESTAÑAS DE UNIDADES -->
+  <nav class="nav-units" id="unitNav">
+    <button class="unit-tab active" data-unit="1" onclick="selectUnit(1)">1. Números Naturales <span class="unit-badge" id="badge-u1">0</span></button>
+    <button class="unit-tab" data-unit="2" onclick="selectUnit(2)">2. Regla de 3 y Porcentaje <span class="unit-badge" id="badge-u2">0</span></button>
+    <button class="unit-tab" data-unit="3" onclick="selectUnit(3)">3. Sistema Sexagesimal <span class="unit-badge" id="badge-u3">0</span></button>
+    <button class="unit-tab" data-unit="4" onclick="selectUnit(4)">4. Rectas, Ángulos y Pitágoras <span class="unit-badge" id="badge-u4">0</span></button>
+    <button class="unit-tab" data-unit="5" onclick="selectUnit(5)">5. Autoevaluación Final <span class="unit-badge" id="badge-u5">—</span></button>
+  </nav>
+
+  <!-- CONTENIDO DINÁMICO -->
+  <main id="mainContainer"></main>
+
+  <!-- MODAL DE REGISTRO / INICIO DE SESIÓN -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-card">
+      <div class="modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem;">
+          <h3 style="color:var(--red-primary); font-size:1.15rem;">Cuenta de Ingresante — ISFD N° 36</h3>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="closeAuthModal()">✕</button>
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Iniciar Sesión</button>
+          <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Crear Cuenta</button>
+        </div>
+
+        <form id="authForm" onsubmit="handleAuthSubmit(event)">
+          <div class="form-group" id="nameGroup" style="display:none;">
+            <label for="authName">Nombre y Apellido</label>
+            <input type="text" id="authName" placeholder="Ej. María Gómez" />
+          </div>
+          <div class="form-group">
+            <label for="authDni">DNI o Usuario (sin puntos)</label>
+            <input type="text" id="authDni" required placeholder="Ej. 32456789" />
+          </div>
+          <div class="form-group">
+            <label for="authPass">Contraseña (mínimo 4 caracteres)</label>
+            <input type="password" id="authPass" required minlength="4" placeholder="••••" />
+          </div>
+
+          <div class="auth-error" id="authErrorMsg"></div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;" id="authSubmitBtn">Ingresar</button>
+        </form>
+        <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.8rem; text-align:center;">
+          Tu avance por unidad y el resultado de tu autoevaluación quedan vinculados a tu usuario.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    Instituto Superior de Formación Docente N° 36 — José C. Paz · Material interactivo de apoyo al cuadernillo de ingreso.
+  </footer>
+
+  <!-- FIREBASE SDK (Compat para funcionar directo en GitHub Pages sin bundler) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    /* =====================================================================
+       1. CONFIGURACIÓN DE FIREBASE REALTIME DATABASE
+       Pegá acá la URL de tu proyecto de Firebase (igual que en AulaVideo)
+       para sincronizar usuarios y progreso en la nube entre celular y PC.
+       ===================================================================== */
+    const FIREBASE_CONFIG = {
+      databaseURL: "https://cursodeingresomatematica-default-rtdb.firebaseio.com/" // Ej: "https://tu-proyecto-default-rtdb.firebaseio.com"
+    };
+
+    let db = null;
+    let cloudEnabled = false;
+
+    if (FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.startsWith("http")) {
+      try {
+        firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.database();
+        cloudEnabled = true;
+        document.getElementById("syncStatusBadge").textContent = "☁️ Sincronizado en la nube";
+      } catch (e) {
+        console.warn("Firebase no inicializado, usando almacenamiento local:", e);
+      }
+    }
+
+    /* =====================================================================
+       2. ESTADO DE USUARIO Y PROGRESO
+       ===================================================================== */
+    const STORAGE_USERS_KEY = "isfd36_math_users_v1";
+    const STORAGE_SESSION_KEY = "isfd36_math_session_v1";
+    const STORAGE_GUEST_KEY = "isfd36_math_guest_v1";
+
+    let currentUser = null; // { dni, name }
+    let userProgress = {
+      u1: 0,
+      u2: 0,
+      u3: 0,
+      u4: 0,
+      streak: 0,
+      examScore: null
+    };
+
+    let currentUnit = 1;
+    let currentMode = "theory"; // 'theory' | 'practice'
+    let currentLevel = 1;       // 1 | 2 | 3
+    let currentExercise = null;
+    let examQuestions = [];
+
+    function sanitizeKey(str) {
+      return String(str).trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
+    }
+
+    async function hashPass(pass) {
+      const enc = new TextEncoder().encode(pass + "_isfd36");
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function getLocalUsers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_USERS_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveLocalUsers(users) {
+      localStorage.setItem(STORAGE_USERS_KEY, JSON.stringify(users));
+    }
+
+    async function saveProgress() {
+      updateProgressUI();
+      if (currentUser) {
+        const users = getLocalUsers();
+        if (users[currentUser.dni]) {
+          users[currentUser.dni].progress = { ...userProgress };
+          saveLocalUsers(users);
+        }
+        if (cloudEnabled && db) {
+          try {
+            await db.ref(`ingresantes/${currentUser.dni}/progress`).set(userProgress);
+          } catch (e) {
+            console.warn("Error guardando en Firebase:", e);
+          }
+        }
+      } else {
+        localStorage.setItem(STORAGE_GUEST_KEY, JSON.stringify(userProgress));
+      }
+    }
+
+    async function loadSession() {
+      const savedDni = localStorage.getItem(STORAGE_SESSION_KEY);
+      if (savedDni) {
+        const users = getLocalUsers();
+        if (users[savedDni]) {
+          currentUser = { dni: savedDni, name: users[savedDni].name };
+          userProgress = { ...userProgress, ...(users[savedDni].progress || {}) };
+          if (cloudEnabled && db) {
+            try {
+              const snap = await db.ref(`ingresantes/${savedDni}`).once("value");
+              if (snap.exists() && snap.val().progress) {
+                userProgress = { ...userProgress, ...snap.val().progress };
+              }
+            } catch (e) {}
+          }
+          renderAuthHeader();
+          updateProgressUI();
+          return;
+        }
+      }
+      try {
+        const guest = JSON.parse(localStorage.getItem(STORAGE_GUEST_KEY));
+        if (guest) userProgress = { ...userProgress, ...guest };
+      } catch {}
+      renderAuthHeader();
+      updateProgressUI();
+    }
+
+    function renderAuthHeader() {
+      const guestEl = document.getElementById("guestActions");
+      const userEl = document.getElementById("userActions");
+      if (currentUser) {
+        guestEl.style.display = "none";
+        userEl.style.display = "flex";
+        document.getElementById("userDisplayName").textContent = currentUser.name;
+      } else {
+        guestEl.style.display = "flex";
+        userEl.style.display = "none";
+      }
+    }
+
+    function updateProgressUI() {
+      const total = (userProgress.u1 || 0) + (userProgress.u2 || 0) + (userProgress.u3 || 0) + (userProgress.u4 || 0);
+      document.getElementById("totalSolvedLabel").textContent = total;
+      document.getElementById("streakLabel").textContent = userProgress.streak || 0;
+      document.getElementById("badge-u1").textContent = userProgress.u1 || 0;
+      document.getElementById("badge-u2").textContent = userProgress.u2 || 0;
+      document.getElementById("badge-u3").textContent = userProgress.u3 || 0;
+      document.getElementById("badge-u4").textContent = userProgress.u4 || 0;
+      document.getElementById("badge-u5").textContent = userProgress.examScore !== null ? `${userProgress.examScore}/9` : "—";
+
+      const pct = Math.min(100, Math.round((total / 24) * 100));
+      document.getElementById("globalProgressBar").style.width = pct + "%";
+    }
+
+    /* =====================================================================
+       3. MODAL DE AUTENTICACIÓN
+       ===================================================================== */
+    let authMode = "login";
+
+    function openAuthModal(mode) {
+      switchAuthTab(mode);
+      document.getElementById("authErrorMsg").style.display = "none";
+      document.getElementById("authModal").classList.add("open");
+    }
+
+    function closeAuthModal() {
+      document.getElementById("authModal").classList.remove("open");
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("nameGroup").style.display = mode === "register" ? "block" : "none";
+      document.getElementById("authName").required = mode === "register";
+      document.getElementById("authSubmitBtn").textContent = mode === "register" ? "Registrarme y Guardar Progreso" : "Ingresar";
+      document.getElementById("authErrorMsg").style.display = "none";
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const errBox = document.getElementById("authErrorMsg");
+      errBox.style.display = "none";
+
+      const dni = sanitizeKey(document.getElementById("authDni").value);
+      const pass = document.getElementById("authPass").value;
+      const name = document.getElementById("authName").value.trim();
+
+      if (dni.length < 4) {
+        errBox.textContent = "Ingresá un DNI o usuario válido (al menos 4 caracteres).";
+        errBox.style.display = "block";
+        return;
+      }
+
+      const passHash = await hashPass(pass);
+      const users = getLocalUsers();
+
+      if (authMode === "register") {
+        if (!name) {
+          errBox.textContent = "Por favor ingresá tu nombre y apellido.";
+          errBox.style.display = "block";
+          return;
+        }
+        if (cloudEnabled && db) {
+          const snap = await db.ref(`ingresantes/${dni}`).once("value");
+          if (snap.exists()) {
+            errBox.textContent = "Ese DNI/usuario ya está registrado. Probá iniciar sesión.";
+            errBox.style.display = "block";
+            return;
+          }
+          const initialProg = { ...userProgress };
+          await db.ref(`ingresantes/${dni}`).set({ name, passHash, progress: initialProg });
+        } else if (users[dni]) {
+          errBox.textContent = "Ese DNI/usuario ya existe en este navegador. Iniciá sesión.";
+          errBox.style.display = "block";
+          return;
+        }
+
+        users[dni] = { name, passHash, progress: { ...userProgress } };
+        saveLocalUsers(users);
+        currentUser = { dni, name };
+        localStorage.setItem(STORAGE_SESSION_KEY, dni);
+        renderAuthHeader();
+        updateProgressUI();
+        closeAuthModal();
+      } else {
+        let record = users[dni] || null;
+        if (cloudEnabled && db) {
+          const snap = await db.ref(`ingresantes/${dni}`).once("value");
+          if (snap.exists()) record = snap.val();
+        }
+        if (!record) {
+          errBox.textContent = "Usuario no encontrado. Creá una cuenta primero.";
+          errBox.style.display = "block";
+          return;
+        }
+        if (record.passHash !== passHash) {
+          errBox.textContent = "Contraseña incorrecta.";
+          errBox.style.display = "block";
+          return;
+        }
+        users[dni] = record;
+        saveLocalUsers(users);
+        currentUser = { dni, name: record.name };
+        userProgress = { u1: 0, u2: 0, u3: 0, u4: 0, streak: 0, examScore: null, ...(record.progress || {}) };
+        localStorage.setItem(STORAGE_SESSION_KEY, dni);
+        renderAuthHeader();
+        updateProgressUI();
+        closeAuthModal();
+      }
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_SESSION_KEY);
+      userProgress = { u1: 0, u2: 0, u3: 0, u4: 0, streak: 0, examScore: null };
+      renderAuthHeader();
+      updateProgressUI();
+    }
+
+    /* =====================================================================
+       4. CONTROLES DE ACCESIBILIDAD (TAMAÑO DE FUENTE)
+       ===================================================================== */
+    let fontScale = 1;
+    function changeFont(delta) {
+      fontScale = Math.min(1.25, Math.max(0.88, +(fontScale + delta).toFixed(2)));
+      document.documentElement.style.setProperty("--font-scale", fontScale);
+    }
+    function resetFont() {
+      fontScale = 1;
+      document.documentElement.style.setProperty("--font-scale", 1);
+    }
+
+    /* =====================================================================
+       5. CONTENIDO TEÓRICO POR UNIDAD
+       ===================================================================== */
+    const UNITS_DATA = {
+      1: {
+        title: "Unidad 1: Números Naturales (ℕ)",
+        subtitle: "Operaciones básicas, propiedades, potencias, raíces, ecuaciones, factoreo, mcm y dcm.",
+        theoryHTML: `
+          <div class="theory-grid">
+            <div class="card">
+              <h3>1.1. Conjunto ℕ y Propiedades</h3>
+              <p>Los números naturales <strong>ℕ = {1, 2, 3, 4, ...}</strong> sirven para contar. Tienen primer elemento, son infinitos y discretos.</p>
+              <ul>
+                <li><strong>Conmutativa:</strong> El orden no altera el resultado en suma y multiplicación (<em>a + b = b + a</em>; <em>a · b = b · a</em>).</li>
+                <li><strong>Asociativa:</strong> Agrupar de distinta forma no cambia el resultado: <em>(2 + 3) + 5 = 2 + (3 + 5)</em>.</li>
+                <li><strong>Distributiva:</strong> <em>a · (b ± c) = a · b ± a · c</em>. En la división solo vale a derecha: <em>(18 + 9) : 3 = 6 + 3 = 9</em>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>1.2. Potenciación y Radicación</h3>
+              <p>La potencia abrevia factores iguales (<em>2⁴ = 16</em>) y la raíz es su operación inversa (<em>√25 = 5</em> porque <em>5² = 25</em>).</p>
+              <div class="formula-box">
+                a⁰ = 1 (a ≠ 0) &nbsp;|&nbsp; aᵐ · aⁿ = aᵐ⁺ⁿ &nbsp;|&nbsp; aᵐ : aⁿ = aᵐ⁻ⁿ &nbsp;|&nbsp; (aᵐ)ⁿ = aᵐ·ⁿ
+              </div>
+              <div class="warn-box">
+                <strong>¡Error frecuente!</strong> Potencia y raíz <u>NO</u> son distributivas en suma ni resta:<br>
+                (3 + 2)² = 5² = 25 (≠ 3² + 2²) &nbsp;|&nbsp; √(9 + 16) = √25 = 5 (≠ 3 + 4).
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>1.3. Lenguaje Simbólico y Ecuaciones</h3>
+              <p>Para despejar una ecuación se aplica la propiedad uniforme deshaciendo operaciones de afuera hacia adentro:</p>
+              <table class="clean-table">
+                <tr><th>Coloquial</th><th>Simbólico</th><th>Ejemplo resuelto</th></tr>
+                <tr><td>Doble / Triple</td><td>2x / 3x</td><td>4x + 3 = 39 → 4x = 36 → x = 9</td></tr>
+                <tr><td>Siguiente / Anterior</td><td>x + 1 / x − 1</td><td>6·(x + 5) = 54 → x + 5 = 9 → x = 4</td></tr>
+                <tr><td>Mitad / Tercera parte</td><td>x : 2 / x : 3</td><td>√x + 18 = 23 → √x = 5 → x = 25</td></tr>
+              </table>
+            </div>
+
+            <div class="card">
+              <h3>1.4. Primos, Factoreo, mcm y dcm</h3>
+              <ul>
+                <li><strong>Primo:</strong> Solo tiene dos divisores (1 y sí mismo: 2, 3, 5, 7, 11, 13...). El 1 no es primo ni compuesto.</li>
+                <li><strong>dcm (Divisor Común Mayor):</strong> Factores primos <u>comunes</u> con su <u>menor</u> exponente. Sirve para repartir en partes máximas iguales.</li>
+                <li><strong>mcm (Múltiplo Común Menor):</strong> Factores primos <u>comunes y no comunes</u> con su <u>mayor</u> exponente. Sirve para calcular coincidencias periódicas.</li>
+              </ul>
+              <div class="formula-box">
+                45 = 3² · 5 &nbsp;y&nbsp; 30 = 2 · 3 · 5 → dcm = 15 | mcm = 90
+              </div>
+            </div>
+          </div>
+        `
+      },
+      2: {
+        title: "Unidad 2: Proporcionalidad y Regla de Tres Simple",
+        subtitle: "Proporcionalidad directa, proporcionalidad inversa y cálculo de porcentajes aplicados.",
+        theoryHTML: `
+          <div class="theory-grid">
+            <div class="card">
+              <h3>2.1. Regla de Tres Simple DIRECTA</h3>
+              <p>Dos magnitudes son <strong>directamente proporcionales</strong> cuando al aumentar una al doble o triple, la otra también aumenta en la misma proporción.</p>
+              <div class="formula-box">
+                A ───▶ B<br>
+                C ───▶ x &nbsp;&nbsp;⟹&nbsp;&nbsp; x = (C · B) / A
+              </div>
+              <p><strong>Ejemplo:</strong> Si 12 porciones llevan 300 g de harina, 20 porciones llevan:<br>
+              <em>x = (20 · 300) / 12 = 500 g</em>.</p>
+            </div>
+
+            <div class="card">
+              <h3>2.2. Regla de Tres Simple INVERSA</h3>
+              <p>Dos magnitudes son <strong>inversamente proporcionales</strong> cuando al aumentar una al doble o triple, la otra disminuye a la mitad o tercera parte.</p>
+              <div class="formula-box">
+                A ───▶ B<br>
+                C ───▶ x &nbsp;&nbsp;⟹&nbsp;&nbsp; x = (A · B) / C
+              </div>
+              <p><strong>Ejemplo:</strong> Si 6 pintores tardan 12 días, 9 pintores tardarán:<br>
+              <em>x = (6 · 12) / 9 = 8 días</em>.</p>
+            </div>
+
+            <div class="card">
+              <h3>2.3. Porcentajes</h3>
+              <p>Un porcentaje es una regla de tres simple directa donde el total equivale al <strong>100%</strong>.</p>
+              <ul>
+                <li><strong>Descuento:</strong> 15% de descuento sobre $18.000 → <em>(15 · 18.000)/100 = $2.700</em>. Total: <em>$15.300</em>.</li>
+                <li><strong>Porcentaje que representa una parte:</strong> Aprobaron 34 de 40 → <em>(34 · 100)/40 = 85%</em>.</li>
+              </ul>
+              <div class="warn-box">
+                <strong>Pregunta clave:</strong> "Si tengo el DOBLE de la primera magnitud, ¿necesito el DOBLE (Directa) o la MITAD (Inversa) de la segunda?"
+              </div>
+            </div>
+          </div>
+        `
+      },
+      3: {
+        title: "Unidad 3: Sistema Sexagesimal",
+        subtitle: "Medición de tiempo y ángulos en grados (°), minutos (') y segundos ('').",
+        theoryHTML: `
+          <div class="theory-grid">
+            <div class="card">
+              <h3>3.1. Equivalencias Base 60</h3>
+              <p>Cada unidad equivale a 60 unidades del orden inmediato inferior:</p>
+              <div class="formula-box">
+                1° = 60' &nbsp;&nbsp;|&nbsp;&nbsp; 1' = 60'' &nbsp;&nbsp;|&nbsp;&nbsp; 1° = 3.600''
+              </div>
+              <p>En el resultado final nunca pueden quedar 60 o más minutos ni 60 o más segundos: cada grupo de 60 se canjea por 1 unidad a la izquierda.</p>
+            </div>
+
+            <div class="card">
+              <h3>3.2. Suma y Resta de Ángulos</h3>
+              <ul>
+                <li><strong>Suma:</strong> Se suma cada columna. Si segundos o minutos ≥ 60, se resta 60 y se suma 1 a la izquierda.</li>
+                <li><strong>Resta:</strong> Si no alcanza en una columna, se pide 1 unidad a la izquierda (que vale 60 en la columna derecha).</li>
+              </ul>
+              <div class="warn-box">
+                <strong>Descomposición de 90° y 180°:</strong><br>
+                90° = 89° 59' 60'' &nbsp;&nbsp;|&nbsp;&nbsp; 180° = 179° 59' 60''
+              </div>
+            </div>
+
+            <div class="card">
+              <h3>3.3. Multiplicación y División por un Natural</h3>
+              <ul>
+                <li><strong>Multiplicación:</strong> Se multiplica cada columna por el número natural y luego se ajustan los excedentes de 60 de derecha a izquierda.</li>
+                <li><strong>División:</strong> Se divide de izquierda a derecha (grados → minutos → segundos). Cada resto se multiplica por 60 y se suma a la columna siguiente.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      4: {
+        title: "Unidad 4: Rectas, Ángulos y Triángulo Rectángulo",
+        subtitle: "Relaciones angulares, paralelas cortadas por una secante y Teorema de Pitágoras.",
+        theoryHTML: `
+          <div class="theory-grid">
+            <div class="card">
+              <h3>4.1. Clasificación de Pares de Ángulos</h3>
+              <table class="clean-table">
+                <tr><th>Relación</th><th>Propiedad</th><th>Ecuación</th></tr>
+                <tr><td>Complementarios</td><td>Suman un ángulo recto</td><td>α + β = 90°</td></tr>
+                <tr><td>Suplementarios</td><td>Suman un ángulo llano</td><td>α + β = 180°</td></tr>
+                <tr><td>Adyacentes</td><td>Consecutivos y suplementarios</td><td>α + β = 180°</td></tr>
+                <tr><td>Opuestos por el vértice</td><td>Lados semirrectas opuestas (iguales)</td><td>α = β</td></tr>
+              </table>
+            </div>
+
+            <div class="card">
+              <h3>4.2. Paralelas cortadas por una Secante</h3>
+              <p>Si <strong>A // B</strong> son cortadas por una secante T:</p>
+              <ul>
+                <li><strong>Correspondientes</strong> (mismo semiplano, uno interno y otro externo) y <strong>Alternos</strong> (distinto semiplano, ambos internos o externos) son <strong>CONGRUENTES (α = β)</strong>.</li>
+                <li><strong>Conjugados</strong> (mismo semiplano, ambos internos o externos) son <strong>SUPLEMENTARIOS (α + β = 180°)</strong>.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h3>4.3. Triángulo Rectángulo y Pitágoras</h3>
+              <p>En todo triángulo rectángulo (Â = 90°):</p>
+              <div class="formula-box">
+                Pitágoras: a² = b² + c² → a = √(b² + c²)<br>
+                Ángulos agudos: B̂ + Ĉ = 90°<br>
+                Perímetro: P = a + b + c &nbsp;|&nbsp; Área: A = (b · c) / 2
+              </div>
+            </div>
+          </div>
+        `
+      }
+    };
+
+    /* =====================================================================
+       6. GENERADOR PROCEDURAL DE EJERCICIOS INFINITOS
+       ===================================================================== */
+    const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+    const gcd = (a, b) => (b === 0 ? a : gcd(b, a % b));
+    const lcm = (a, b) => (a * b) / gcd(a, b);
+
+    function formatSexa(deg, min, sec) {
+      return `${deg}° ${String(min).padStart(2, "0")}' ${String(sec).padStart(2, "0")}''`;
+    }
+
+    function generateExercise(unit, level) {
+      // UNIDAD 1: NATURALES
+      if (unit === 1) {
+        if (level === 1) {
+          const base = randInt(2, 6);
+          const e1 = randInt(1, 3);
+          const e2 = randInt(1, 2);
+          const ans = Math.pow(base, e1 + e2);
+          return {
+            tag: "Nivel 1 · Propiedades de Potenciación",
+            question: `Calculá aplicando producto de potencias de igual base:  ${base}${sup(e1)} · ${base}${sup(e2)} =`,
+            type: "number",
+            answer: ans,
+            steps: [
+              `Como tienen la misma base (${base}), se deja la misma base y se suman los exponentes: ${e1} + ${e2} = ${e1 + e2}.`,
+              `Queda ${base}${sup(e1 + e2)} = ${ans}.`
+            ]
+          };
+        }
+        if (level === 2) {
+          const r = randInt(3, 9);
+          const sq = r * r;
+          const b = randInt(2, 4);
+          const e = randInt(2, 3);
+          const p = Math.pow(b, e);
+          const c = randInt(2, 6);
+          const d = randInt(2, 5);
+          const ans = r + p - c * d;
+          return {
+            tag: "Nivel 2 · Cálculos Combinados",
+            question: `Resolvé respetando la separación en términos:  √${sq} + ${b}${sup(e)} − ${c} · ${d} =`,
+            type: "number",
+            answer: ans,
+            steps: [
+              `Separamos en términos: (√${sq}) + (${b}${sup(e)}) − (${c} · ${d}).`,
+              `Resolvemos potencias, raíces y productos: ${r} + ${p} − ${c * d}.`,
+              `Sumamos y restamos de izquierda a derecha: ${r + p} − ${c * d} = ${ans}.`
+            ]
+          };
+        }
+        // Level 3
+        if (Math.random() < 0.5) {
+          const a = randInt(2, 6);
+          const x = randInt(3, 12);
+          const b = randInt(2, 15);
+          const res = a * x + b;
+          return {
+            tag: "Nivel 3 · Ecuaciones",
+            question: `Hallá el valor de x en la ecuación:  ${a}x + ${b} = ${res}`,
+            type: "number",
+            answer: x,
+            steps: [
+              `Restamos ${b} en ambos miembros: ${a}x = ${res} − ${b} → ${a}x = ${res - b}.`,
+              `Dividimos por ${a}: x = ${res - b} : ${a} → x = ${x}.`
+            ]
+          };
+        } else {
+          const k = randInt(2, 6);
+          const n1 = k * randInt(2, 4);
+          const n2 = k * randInt(3, 5);
+          const ans = lcm(n1, n2);
+          return {
+            tag: "Nivel 3 · Problema con mcm",
+            question: `Dos luces de un cartel encienden juntas al comenzar. La primera parpadea cada ${n1} segundos y la segunda cada ${n2} segundos. ¿Cada cuántos segundos vuelven a encenderse juntas?`,
+            type: "number",
+            answer: ans,
+            steps: [
+              `Buscamos el mínimo común múltiplo: mcm(${n1}, ${n2}).`,
+              `Los múltiplos de ${n1} y ${n2} coinciden por primera vez en ${ans} segundos.`
+            ]
+          };
+        }
+      }
+
+      // UNIDAD 2: REGLA DE 3 Y PORCENTAJE
+      if (unit === 2) {
+        if (level === 1) {
+          const unitPrice = randInt(4, 15) * 100;
+          const q1 = randInt(2, 5);
+          const q2 = q1 + randInt(2, 5);
+          const total1 = unitPrice * q1;
+          const ans = unitPrice * q2;
+          return {
+            tag: "Nivel 1 · Regla de Tres Directa",
+            question: `Si ${q1} cuadernos iguales cuestan $${total1}, ¿cuánto costarán ${q2} cuadernos?`,
+            type: "number",
+            answer: ans,
+            steps: [
+              `A mayor cantidad de cuadernos, mayor costo → Proporcionalidad Directa.`,
+              `Planteo: ${q1} cuadernos ──▶ $${total1} | ${q2} cuadernos ──▶ x.`,
+              `x = (${q2} · ${total1}) / ${q1} = $${ans}.`
+            ]
+          };
+        }
+        if (level === 2) {
+          const pairs = [
+            [4, 12, 6, 8],
+            [6, 10, 4, 15],
+            [3, 16, 8, 6],
+            [5, 12, 10, 6],
+            [4, 15, 6, 10]
+          ];
+          const [w1, d1, w2, ans] = pairs[randInt(0, pairs.length - 1)];
+          return {
+            tag: "Nivel 2 · Regla de Tres Inversa",
+            question: `Para pintar un aula, ${w1} pintores tardan ${d1} días trabajando al mismo ritmo. ¿Cuántos días tardarán ${w2} pintores?`,
+            type: "number",
+            answer: ans,
+            steps: [
+              `A más pintores, menos días de trabajo → Proporcionalidad Inversa.`,
+              `Planteo: ${w1} pintores ──▶ ${d1} días | ${w2} pintores ──▶ x.`,
+              `x = (${w1} · ${d1}) / ${w2} = ${ans} días.`
+            ]
+          };
+        }
+        // Level 3: Porcentaje
+        const basePrice = randInt(10, 50) * 1000;
+        const pct = [10, 15, 20, 25][randInt(0, 3)];
+        const isDiscount = Math.random() < 0.5;
+        const delta = (basePrice * pct) / 100;
+        const ans = isDiscount ? basePrice - delta : basePrice + delta;
+        return {
+          tag: "Nivel 3 · Porcentaje Aplicado",
+          question: `Un curso de capacitación cuesta $${basePrice} y tiene un ${pct}% de ${isDiscount ? "descuento por pago en efectivo" : "recargo por pago fuera de término"}. ¿Cuál es el monto final a pagar?`,
+          type: "number",
+          answer: ans,
+          steps: [
+            `Calculamos el ${pct}% de $${basePrice}: (${pct} · ${basePrice}) / 100 = $${delta}.`,
+            isDiscount
+              ? `Como es descuento, restamos: $${basePrice} − $${delta} = $${ans}.`
+              : `Como es recargo, sumamos: $${basePrice} + $${delta} = $${ans}.`
+          ]
+        };
+      }
+
+      // UNIDAD 3: SISTEMA SEXAGESIMAL
+      if (unit === 3) {
+        if (level === 1) {
+          const d1 = randInt(15, 65), m1 = randInt(25, 55), s1 = randInt(30, 55);
+          const d2 = randInt(10, 45), m2 = randInt(15, 45), s2 = randInt(20, 50);
+          let s = s1 + s2, m = m1 + m2, d = d1 + d2;
+          const extraM = Math.floor(s / 60);
+          s = s % 60;
+          m += extraM;
+          const extraD = Math.floor(m / 60);
+          m = m % 60;
+          d += extraD;
+          return {
+            tag: "Nivel 1 · Suma Sexagesimal",
+            question: `Calculá la suma:  ${formatSexa(d1, m1, s1)} + ${formatSexa(d2, m2, s2)} =`,
+            type: "sexa",
+            answer: { d, m, s },
+            steps: [
+              `Sumamos segundos: ${s1}'' + ${s2}'' = ${s1 + s2}'' → quedan ${s}'' y sumamos ${extraM}' a los minutos.`,
+              `Sumamos minutos: ${m1}' + ${m2}' + ${extraM}' = ${m1 + m2 + extraM}' → quedan ${m}' y sumamos ${extraD}° a los grados.`,
+              `Sumamos grados: ${d1}° + ${d2}° + ${extraD}° = ${d}°. Resultado: ${formatSexa(d, m, s)}.`
+            ]
+          };
+        }
+        if (level === 2) {
+          const d1 = randInt(60, 140), m1 = randInt(5, 25), s1 = randInt(5, 25);
+          const d2 = randInt(20, 55), m2 = randInt(30, 55), s2 = randInt(30, 55);
+          let adjS = s1 + 60, adjM = m1 - 1, adjD = d1;
+          if (adjM < m2) {
+            adjM += 60;
+            adjD -= 1;
+          }
+          const s = adjS - s2;
+          const m = adjM - m2;
+          const d = adjD - d2;
+          return {
+            tag: "Nivel 2 · Resta Sexagesimal",
+            question: `Calculá la resta:  ${formatSexa(d1, m1, s1)} − ${formatSexa(d2, m2, s2)} =`,
+            type: "sexa",
+            answer: { d, m, s },
+            steps: [
+              `Como ${s1}'' < ${s2}'', pedimos 1' (60'') a los minutos y quedan ${adjS}'' − ${s2}'' = ${s}''.`,
+              `En los minutos pedimos 1° (60') si hace falta y restamos: ${adjM}' − ${m2}' = ${m}'.`,
+              `Restamos grados: ${adjD}° − ${d2}° = ${d}°. Resultado: ${formatSexa(d, m, s)}.`
+            ]
+          };
+        }
+        // Level 3: Multiplicación
+        const d1 = randInt(12, 42), m1 = randInt(20, 50), s1 = randInt(20, 50);
+        const k = randInt(2, 4);
+        let s = s1 * k, m = m1 * k, d = d1 * k;
+        const extraM = Math.floor(s / 60);
+        s = s % 60;
+        m += extraM;
+        const extraD = Math.floor(m / 60);
+        m = m % 60;
+        d += extraD;
+        return {
+          tag: "Nivel 3 · Multiplicación por un Natural",
+          question: `Calculá el producto:  (${formatSexa(d1, m1, s1)}) · ${k} =`,
+          type: "sexa",
+          answer: { d, m, s },
+          steps: [
+            `Multiplicamos cada columna por ${k}: ${d1 * k}° ${m1 * k}' ${s1 * k}''.`,
+            `Ajustamos segundos (${s1 * k}'' = ${extraM}' ${s}'') y minutos (${m1 * k + extraM}' = ${extraD}° ${m}').`,
+            `Resultado final: ${formatSexa(d, m, s)}.`
+          ]
+        };
+      }
+
+      // UNIDAD 4: RECTAS, ÁNGULOS Y PITÁGORAS
+      if (unit === 4) {
+        if (level === 1) {
+          const isComp = Math.random() < 0.5;
+          const total = isComp ? 90 : 180;
+          const alpha = randInt(20, isComp ? 75 : 155);
+          const ans = total - alpha;
+          return {
+            tag: `Nivel 1 · Ángulos ${isComp ? "Complementarios" : "Suplementarios"}`,
+            question: `Calculá el ${isComp ? "complemento" : "suplemento"} de un ángulo α = ${alpha}° (ingresá solo el número de grados):`,
+            type: "number",
+            answer: ans,
+            svg: `<svg width="190" height="105" viewBox="0 0 190 105">
+                    <line x1="20" y1="85" x2="170" y2="85" stroke="#18181B" stroke-width="2.5"/>
+                    ${isComp ? '<line x1="95" y1="85" x2="95" y2="15" stroke="#18181B" stroke-width="2.5"/>' : ''}
+                    <line x1="95" y1="85" x2="145" y2="30" stroke="#D60000" stroke-width="2.5"/>
+                    <text x="122" y="74" fill="#D60000" font-size="13" font-weight="bold">α=${alpha}°</text>
+                  </svg>`,
+            steps: [
+              `Dos ángulos ${isComp ? "complementarios suman 90°" : "suplementarios suman 180°"}.`,
+              `Restamos: ${total}° − ${alpha}° = ${ans}°.`
+            ]
+          };
+        }
+        if (level === 2) {
+          const triples = [
+            [3, 4, 5],
+            [6, 8, 10],
+            [5, 12, 13],
+            [8, 15, 17],
+            [9, 12, 15]
+          ];
+          const [b, c, a] = triples[randInt(0, triples.length - 1)];
+          return {
+            tag: "Nivel 2 · Teorema de Pitágoras",
+            question: `En un triángulo rectángulo, sus catetos miden b = ${b} cm y c = ${c} cm. ¿Cuánto mide la hipotenusa a (en cm)?`,
+            type: "number",
+            answer: a,
+            svg: `<svg width="200" height="115" viewBox="0 0 200 115">
+                    <polygon points="35,95 155,95 35,25" fill="#FFF1F1" stroke="#D60000" stroke-width="2.5"/>
+                    <rect x="35" y="83" width="12" height="12" fill="none" stroke="#18181B" stroke-width="1.5"/>
+                    <text x="12" y="65" fill="#18181B" font-size="12" font-weight="bold">b=${b}</text>
+                    <text x="85" y="110" fill="#18181B" font-size="12" font-weight="bold">c=${c}</text>
+                    <text x="102" y="55" fill="#D60000" font-size="13" font-weight="bold">a = ?</text>
+                  </svg>`,
+            steps: [
+              `Aplicamos el Teorema de Pitágoras: a² = b² + c².`,
+              `a² = ${b}² + ${c}² = ${b * b} + ${c * c} = ${a * a}.`,
+              `a = √${a * a} = ${a} cm.`
+            ]
+          };
+        }
+        // Level 3: Ecuación con ángulos adyacentes
+        const x = randInt(8, 20);
+        const m1 = randInt(2, 5);
+        const m2 = randInt(2, 5);
+        const b1 = randInt(10, 30);
+        const b2 = 180 - (m1 + m2) * x - b1;
+        const b2Str = b2 >= 0 ? `+ ${b2}°` : `− ${Math.abs(b2)}°`;
+        return {
+          tag: "Nivel 3 · Ecuaciones con Ángulos Adyacentes",
+          question: `Los ángulos α y β son adyacentes. Si α = ${m1}x + ${b1}° y β = ${m2}x ${b2Str}, hallá el valor de x (en grados):`,
+          type: "number",
+          answer: x,
+          steps: [
+            `Por ser adyacentes, son suplementarios: α + β = 180°.`,
+            `(${m1}x + ${b1}°) + (${m2}x ${b2Str}) = 180° → ${m1 + m2}x + ${b1 + b2}° = 180°.`,
+            `${m1 + m2}x = ${180 - (b1 + b2)}° → x = ${x}°.`
+          ]
+        };
+      }
+    }
+
+    function sup(n) {
+      const map = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+      return String(n).split("").map(c => map[c] || c).join("");
+    }
+
+    /* =====================================================================
+       7. RENDERIZADO DE UNIDADES Y AUTOEVALUACIÓN
+       ===================================================================== */
+    function selectUnit(u) {
+      currentUnit = u;
+      document.querySelectorAll(".unit-tab").forEach(btn => {
+        btn.classList.toggle("active", Number(btn.dataset.unit) === u);
+      });
+      renderMain();
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      renderMain();
+    }
+
+    function setLevel(lvl) {
+      currentLevel = lvl;
+      newExercise();
+    }
+
+    function newExercise() {
+      currentExercise = generateExercise(currentUnit, currentLevel);
+      renderMain();
+    }
+
+    function renderMain() {
+      const container = document.getElementById("mainContainer");
+
+      if (currentUnit === 5) {
+        renderExamView(container);
+        return;
+      }
+
+      const data = UNITS_DATA[currentUnit];
+      if (!currentExercise) {
+        currentExercise = generateExercise(currentUnit, currentLevel);
+      }
+
+      container.innerHTML = `
+        <div class="unit-header-card">
+          <div>
+            <h2>${data.title}</h2>
+            <p>${data.subtitle}</p>
+          </div>
+          <div class="mode-switcher">
+            <button class="mode-btn ${currentMode === "theory" ? "active" : ""}" onclick="setMode('theory')">📖 Teoría y Ejemplos</button>
+            <button class="mode-btn ${currentMode === "practice" ? "active" : ""}" onclick="setMode('practice')">✏️ Práctica Infinita</button>
+          </div>
+        </div>
+
+        ${currentMode === "theory" ? data.theoryHTML : renderPracticeHTML()}
+      `;
+    }
+
+    function renderPracticeHTML() {
+      const ex = currentExercise;
+      const inputHTML = ex.type === "sexa"
+        ? `
+          <input type="number" id="ansDeg" class="answer-input answer-input-sm" placeholder="Grados" /> <strong>°</strong>
+          <input type="number" id="ansMin" class="answer-input answer-input-sm" placeholder="Min" /> <strong>'</strong>
+          <input type="number" id="ansSec" class="answer-input answer-input-sm" placeholder="Seg" /> <strong>''</strong>
+        `
+        : `<input type="number" id="ansSingle" class="answer-input" placeholder="Tu respuesta..." onkeydown="if(event.key==='Enter') checkAnswer()" />`;
+
+      return `
+        <div class="practice-box">
+          <div class="level-bar">
+            <div class="level-pills">
+              <button class="level-pill ${currentLevel === 1 ? "active" : ""}" onclick="setLevel(1)">Nivel 1 · Básico</button>
+              <button class="level-pill ${currentLevel === 2 ? "active" : ""}" onclick="setLevel(2)">Nivel 2 · Intermedio</button>
+              <button class="level-pill ${currentLevel === 3 ? "active" : ""}" onclick="setLevel(3)">Nivel 3 · Integrador</button>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="newExercise()">🔄 Nuevo ejercicio</button>
+          </div>
+
+          <div class="exercise-prompt">
+            <span class="exercise-tag">${ex.tag}</span>
+            <div class="exercise-question">${ex.question}</div>
+            ${ex.svg ? `<div class="svg-diagram">${ex.svg}</div>` : ""}
+          </div>
+
+          <div class="answer-row">
+            ${inputHTML}
+            <button class="btn btn-primary" onclick="checkAnswer()">Verificar respuesta</button>
+            <button class="btn btn-ghost" onclick="toggleSteps()">Ver paso a paso</button>
+          </div>
+
+          <div class="feedback-box" id="feedbackBox"></div>
+
+          <div class="steps-box" id="stepsBox">
+            <h4>Resolución paso a paso:</h4>
+            <ol>${ex.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleSteps() {
+      const box = document.getElementById("stepsBox");
+      if (box) box.classList.toggle("visible");
+    }
+
+    async function checkAnswer() {
+      const fb = document.getElementById("feedbackBox");
+      let isCorrect = false;
+
+      if (currentExercise.type === "sexa") {
+        const d = Number(document.getElementById("ansDeg").value);
+        const m = Number(document.getElementById("ansMin").value);
+        const s = Number(document.getElementById("ansSec").value);
+        isCorrect = (d === currentExercise.answer.d && m === currentExercise.answer.m && s === currentExercise.answer.s);
+      } else {
+        const val = document.getElementById("ansSingle").value.trim();
+        if (val === "") return;
+        isCorrect = Number(val) === currentExercise.answer;
+      }
+
+      if (isCorrect) {
+        fb.className = "feedback-box ok";
+        fb.textContent = "¡Excelente! Respuesta correcta. Sumaste +1 punto a tu progreso.";
+        const key = `u${currentUnit}`;
+        userProgress[key] = (userProgress[key] || 0) + 1;
+        userProgress.streak = (userProgress.streak || 0) + 1;
+        await saveProgress();
+      } else {
+        fb.className = "feedback-box err";
+        fb.textContent = "Todavía no coincide. Revisá el planteo o desplegá 'Ver paso a paso' para guiarte.";
+        userProgress.streak = 0;
+        await saveProgress();
+      }
+    }
+
+    /* =====================================================================
+       8. AUTOEVALUACIÓN INTEGRADORA FINAL (9 PUNTOS)
+       ===================================================================== */
+    function buildExamQuestions() {
+      examQuestions = [
+        { unit: "Unidad 1 · Combinados", q: "1) Calculá:  3² · √9 − 2³ + 2² · √4 + 4² : ³√8 =", ans: 35 },
+        { unit: "Unidad 1 · Ecuaciones", q: "2) Hallá x en:  (x − 5) : 2 = 17", ans: 39 },
+        { unit: "Unidad 1 · Ecuaciones con raíz", q: "3) Hallá x en:  √x + 18 = 23", ans: 25 },
+        { unit: "Unidad 1 · mcm", q: "4) Calculá el mcm entre 60, 40 y 150:", ans: 600 },
+        { unit: "Unidad 2 · Regla de 3 Inversa", q: "5) Un equipo de 4 docentes tarda 15 días en corregir los exámenes. Si se suman 2 docentes más al mismo ritmo, ¿en cuántos días terminan?", ans: 10 },
+        { unit: "Unidad 2 · Porcentaje", q: "6) De 150 aspirantes inscriptos, aprobó el 84%. ¿Cuántos estudiantes aprobaron?", ans: 126 },
+        { unit: "Unidad 3 · Sexagesimal", q: "7) Calculá la mitad de 75° (ingresá solo los grados enteros del resultado; ej. si es 37° 30', ingresá 37):", ans: 37 },
+        { unit: "Unidad 4 · Ecuación de Ángulos", q: "8) Dos ángulos α y β son adyacentes, con α = 5x − 20° y β = 7x + 80°. Calculá el valor de x:", ans: 10 },
+        { unit: "Unidad 4 · Pitágoras", q: "9) En un triángulo rectángulo de catetos b = 4 m y c = 3 m, ¿cuánto mide la hipotenusa a (en m)?", ans: 5 }
+      ];
+    }
+
+    function renderExamView(container) {
+      if (examQuestions.length === 0) buildExamQuestions();
+
+      container.innerHTML = `
+        <div class="unit-header-card">
+          <div>
+            <h2>Autoevaluación Integradora Final</h2>
+            <p>Simulacro de 9 puntos sin respuestas visibles hasta finalizar. Tu nota se guarda en tu perfil.</p>
+          </div>
+          <button class="btn btn-primary" onclick="gradeExam()">Finalizar y Corregir Examen</button>
+        </div>
+
+        <div id="examResultBanner" class="feedback-box" style="margin-bottom:1rem;"></div>
+
+        ${examQuestions.map((item, idx) => `
+          <div class="exam-item" id="examCard-${idx}">
+            <div class="exam-item-header">
+              <span>${item.unit}</span>
+              <span id="examStatus-${idx}">Sin corregir</span>
+            </div>
+            <p style="font-weight:700; margin-bottom:0.6rem;">${item.q}</p>
+            <input type="number" id="examInput-${idx}" class="answer-input" placeholder="Respuesta..." />
+          </div>
+        `).join("")}
+
+        <div style="text-align:right; margin-top:1rem;">
+          <button class="btn btn-primary" onclick="gradeExam()">Finalizar y Corregir Examen</button>
+        </div>
+      `;
+    }
+
+    async function gradeExam() {
+      let score = 0;
+      examQuestions.forEach((item, idx) => {
+        const val = document.getElementById(`examInput-${idx}`).value.trim();
+        const statusEl = document.getElementById(`examStatus-${idx}`);
+        const cardEl = document.getElementById(`examCard-${idx}`);
+        if (val !== "" && Number(val) === item.ans) {
+          score++;
+          statusEl.textContent = "✅ Correcto";
+          statusEl.style.color = "var(--green-ok)";
+          cardEl.style.borderColor = "#86EFAC";
+        } else {
+          statusEl.textContent = `❌ Incorrecto (Correcta: ${item.ans})`;
+          statusEl.style.color = "#B91C1C";
+          cardEl.style.borderColor = "#FCA5A5";
+        }
+      });
+
+      userProgress.examScore = score;
+      await saveProgress();
+
+      const banner = document.getElementById("examResultBanner");
+      banner.className = score >= 6 ? "feedback-box ok" : "feedback-box err";
+      banner.innerHTML = `Resultado de tu Autoevaluación: <strong>${score} de ${examQuestions.length} respuestas correctas</strong>. ${score >= 6 ? "¡Excelente nivel para el examen de ingreso!" : "Te recomendamos repasar las unidades marcadas en rojo y volver a intentarlo."}`;
+      banner.scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Inicializar aplicación
+    loadSession().then(() => renderMain());
+  </script>
+</body>
+</html>
